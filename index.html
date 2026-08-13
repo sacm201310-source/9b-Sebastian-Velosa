@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brandon Velosa - Futurista</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #050b07; /* Fondo oscuro futurista */
+            color: #e0e0e0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #001a0a, #003311);
+            border-bottom: 2px solid #00ff66;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+        }
+
+        .titulo {
+            font-size: 2.8rem;
+            color: #00ff66;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.8), 0 0 20px rgba(0, 255, 102, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Menú Navegación Principal */
+        .menu-navegacion {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            background-color: #0a140d;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            flex-wrap: wrap;
+        }
+
+        .conten-principal {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Secciones con control de visibilidad: Ocultas por defecto */
+        .seccion {
+            display: none;
+            padding: 40px;
+            background: rgba(10, 20, 13, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.15);
+            overflow: hidden;
+        }
+
+        .seccion.activa {
+            display: block;
+        }
+
+        /* Estilo Grid para que la foto salga a la izquierda y el texto a la derecha */
+        .grid-info {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .conten-imagen {
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle, rgba(0, 255, 102, 0.15) 0%, rgba(5, 11, 7, 0.9) 70%);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
+        }
+
+        .conten-imagen img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00ff66;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.6);
+        }
+
+        .p-nombre {
+            font-size: 2.2rem;
+            color: #00ff66;
+            margin-bottom: 20px;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        .parrafo {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+            color: #b0c4de;
+        }
+
+        .boton_1 {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: 2px solid #00ff66;
+            background-color: transparent;
+            color: #00ff66;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+
+        .boton_1:hover {
+            background-color: #00ff66;
+            color: #050b07;
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.8);
+        }
+
+        .h-titulo {
+            font-size: 2rem;
+            color: #00ff66;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        /* Estilos de Tabla Futurista */
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            transition: all 0.5s ease;
+            border: 1px solid rgba(0, 255, 102, 0.3);
+        }
+
+        .tabla th {
+            background: linear-gradient(135deg, #003311, #005522);
+            color: #00ff66;
+            padding: 14px 10px;
+            text-align: center;
+            border-bottom: 2px solid #00ff66;
+            text-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+        }
+
+        .tabla td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.15);
+            color: #dcdcdc;
+            transition: all 0.3s ease;
+        }
+
+        .tabla tr:nth-child(even) {
+            background-color: rgba(0, 255, 102, 0.03);
+        }
+
+        .tabla tr:hover {
+            background-color: rgba(0, 255, 102, 0.1);
+        }
+
+        .descanso {
+            background-color: rgba(255, 204, 0, 0.15) !important;
+            font-weight: bold;
+            color: #ffcc00 !important;
+            text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .tabla.tema-verde th { background: linear-gradient(135deg, #003311, #005522); color: #00ff66; }
+        .tabla.tema-azul th { background: linear-gradient(135deg, #001a33, #003366); color: #00bfff; }
+        .tabla.tema-azul tr:hover { background-color: rgba(0, 191, 255, 0.1); }
+        .tabla.tema-rojo th { background: linear-gradient(135deg, #330000, #660000); color: #ff3333; }
+        .tabla.tema-rojo tr:hover { background-color: rgba(255, 51, 51, 0.1); }
+        .tabla.tema-morado th { background: linear-gradient(135deg, #260033, #4d0066); color: #cc33ff; }
+        .tabla.tema-morado tr:hover { background-color: rgba(204, 51, 255, 0.1); }
+
+        /* Modal Login Futurista */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 11, 7, 0.8);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.activo {
+            display: flex;
+        }
+
+        .modal-login {
+            background: rgba(10, 20, 13, 0.95);
+            border: 2px solid #00ff66;
+            border-radius: 15px;
+            padding: 40px;
+            width: 380px;
+            max-width: 90%;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-login h2 {
+            color: #00ff66;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+        }
+
+        .modal-login p {
+            color: #88c0a0;
+            margin-bottom: 25px;
+        }
+
+        .modal-login input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .modal-login input:focus {
+            border-color: #00ff66;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+        }
+
+        .modal-login .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #003311, #00ff66);
+            color: #050b07;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 5px;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+        }
+
+        .modal-login .btn-login:hover {
+            background: #00ff66;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.8);
+        }
+
+        .modal-login .btn-cerrar {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #00ff66;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-login .btn-cerrar:hover {
+            color: #ff3333;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.8);
+        }
+
+        /* Estilos para el Menú Post-Login y sus Secciones (Diario y Calculadora) */
+        .form-diario {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .form-diario input, .form-diario textarea {
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 102, 0.4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .form-diario input:focus, .form-diario textarea:focus {
+            border-color: #00ff66;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+        }
+
+        .lista-diario {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .entrada-diario {
+            background: rgba(0, 30, 10, 0.5);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+        }
+
+        .entrada-diario h3 {
+            color: #00ff66;
+            margin-bottom: 5px;
+        }
+
+        .entrada-diario h4 {
+            color: #88c0a0;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* Interfaz Calculadora Futurista */
+        .calculadora {
+            max-width: 320px;
+            margin: 0 auto;
+            background: rgba(5, 15, 8, 0.9);
+            border: 2px solid #00ff66;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+        }
+
+        .calc-pantalla {
+            width: 100%;
+            height: 50px;
+            background: #000;
+            border: 1px solid rgba(0, 255, 102, 0.5);
+            border-radius: 6px;
+            color: #00ff66;
+            font-size: 1.5rem;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 5px rgba(0, 255, 102, 0.5);
+            overflow: hidden;
+        }
+
+        .calc-botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            background: rgba(0, 51, 17, 0.5);
+            border: 1px solid #00ff66;
+            border-radius: 6px;
+            color: #00ff66;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .calc-btn:hover {
+            background: #00ff66;
+            color: #050b07;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.8);
+        }
+
+        .calc-btn.operador {
+            background: rgba(0, 100, 40, 0.6);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .grid-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .conten-imagen {
+                margin: 0 auto;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .titulo { font-size: 1.8rem; }
+            .p-nombre { font-size: 1.5rem; }
+            .parrafo { font-size: 1rem; }
+            .tabla { font-size: 0.75rem; }
+            .tabla th, .tabla td { padding: 6px 4px; }
+        }
+    </style>
+</head>
+<body onload="mostrarSeccion('info')">
+
+    <header>
+        <div class="contenedor">
+            <h1 class="titulo">BRANDON VELOSA // PORTAL</h1>
+        </div>
+    </header>
+
+    <!-- Menú de navegación principal (Público) -->
+    <nav class="menu-navegacion" id="nav-publico">
+        <button class="boton_1" onclick="mostrarSeccion('info')">Información</button>
+        <button class="boton_1" onclick="mostrarSeccion('horario')">Horario</button>
+        <button class="boton_1" onclick="cambiarColor()">Cambiar Color</button>
+        <button class="boton_1" onclick="abrirLogin()">Login</button>
+    </nav>
+
+    <!-- Menú de navegación Post-Login (Oculto inicialmente) -->
+    <nav class="menu-navegacion" id="nav-privado" style="display: none;">
+        <button class="boton_1" onclick="irAlJuego()">Entrar</button>
+        <button class="boton_1" onclick="mostrarSeccion('diario')">Diario</button>
+        <button class="boton_1" onclick="mostrarSeccion('calculadora')">Calculadora</button>
+        <button class="boton_1" onclick="volverAlMenuInicial()">Volver al menu</button>
+    </nav>
+
+    <main class="conten-principal">
+
+        <!-- Sección Información con foto a la izquierda -->
+        <section id="sec-info" class="seccion activa">
+            <div class="grid-info">
+                <div class="conten-imagen">
+                    <img src="Foto_3.png" alt="Foto de Brandon">
+                </div>
+                <div>
+                    <h1 class="p-nombre">Sobre mí</h1>
+                    <p class="parrafo">
+                        Hola soy Brandon, profesor de programación y robótica, tengo 4 años de experiencia en el sector educativo, me apasiona la programación y la robótica, me gusta andar en bici, mi género musical favorito es el rock, mi comida favorita son las hamburguesas, mi color favorito es el verde y el amarillo, tengo 30 años y mi hobby es ir al gym.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Horario -->
+        <section id="sec-horario" class="seccion">
+            <h1 class="h-titulo">Horario de Clases</h1>
+            <table class="tabla tema-verde" id="tabla">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Día 1</th>
+                        <th>Día 2</th>
+                        <th>Día 3</th>
+                        <th>Día 4</th>
+                        <th>Día 5</th>
+                        <th>Día 6</th>
+                        <th>Día 7</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>6:50am</td>
+                        <td>Sociales</td>
+                        <td>Math</td>
+                        <td>Física</td>
+                        <td>English</td>
+                        <td>Math</td>
+                        <td>English</td>
+                        <td>Edu.Física</td>
+                    </tr>
+                    <tr>
+                        <td>7:45am</td>
+                        <td>Español</td>
+                        <td>Edu.Física</td>
+                        <td>Math</td>
+                        <td>Sociales</td>
+                        <td>Biología</td>
+                        <td>Francés</td>
+                        <td>Math</td>
+                    </tr>
+                    <tr>
+                        <td>8:40am</td>
+                        <td colspan="7" class="descanso">Descanso</td>
+                    </tr>
+                    <tr>
+                        <td>9:35am</td>
+                        <td>Biología</td>
+                        <td>Informática</td>
+                        <td>Skills</td>
+                        <td>Español</td>
+                        <td>Dibujo</td>
+                        <td>English</td>
+                        <td>Biología</td>
+                    </tr>
+                    <tr>
+                        <td>10:30am</td>
+                        <td>Cátedra</td>
+                        <td>Sociales</td>
+                        <td>English</td>
+                        <td>Ética</td>
+                        <td>Skills</td>
+                        <td>Química</td>
+                        <td>Sociales</td>
+                    </tr>
+                    <tr>
+                        <td>11:25am</td>
+                        <td>Math</td>
+                        <td>Español</td>
+                        <td>Biología</td>
+                        <td>Biología</td>
+                        <td>Sociales</td>
+                        <td>Informática</td>
+                        <td>Español</td>
+                    </tr>
+                    <tr>
+                        <td>12:20pm</td>
+                        <td colspan="7" class="descanso">Descanso</td>
+                    </tr>
+                    <tr>
+                        <td>1:15pm</td>
+                        <td>English</td>
+                        <td>Francés</td>
+                        <td>Danzas</td>
+                        <td>Math</td>
+                        <td>Danzas</td>
+                        <td>Math</td>
+                        <td>Sociales</td>
+                    </tr>
+                    <tr>
+                        <td>2:00pm</td>
+                        <td>Informática</td>
+                        <td>Filosofía</td>
+                        <td>Pileo</td>
+                        <td>Francés</td>
+                        <td>Español</td>
+                        <td>Pileo</td>
+                        <td>Inglés</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección Diario (Post-Login) -->
+        <section id="sec-diario" class="seccion">
+            <h1 class="h-titulo">Mi Diario Personal</h1>
+            <div class="form-diario">
+                <input type="text" id="diario-titulo" placeholder="Título">
+                <input type="text" id="diario-subtitulo" placeholder="Subtítulo">
+                <textarea id="diario-texto" placeholder="Escribe tu texto aquí..." rows="4"></textarea>
+                <button class="boton_1" onclick="agregarEntradaDiario()">Agregar+</button>
+            </div>
+            <div class="lista-diario" id="contenedor-diario">
+                <!-- Aquí se almacenarán y mostrarán las entradas -->
+            </div>
+        </section>
+
+        <!-- Sección Calculadora (Post-Login) -->
+        <section id="sec-calculadora" class="seccion">
+            <h1 class="h-titulo">Calculadora Estándar</h1>
+            <div class="calculadora">
+                <div class="calc-pantalla" id="calc-pantalla">0</div>
+                <div class="calc-botones">
+                    <button class="calc-btn" onclick="calcLimpiar()">C</button>
+                    <button class="calc-btn operador" onclick="calcAgregar('/')">/</button>
+                    <button class="calc-btn operador" onclick="calcAgregar('*')">*</button>
+                    <button class="calc-btn operador" onclick="calcAgregar('-')">-</button>
+                    
+                    <button class="calc-btn" onclick="calcAgregar('7')">7</button>
+                    <button class="calc-btn" onclick="calcAgregar('8')">8</button>
+                    <button class="calc-btn" onclick="calcAgregar('9')">9</button>
+                    <button class="calc-btn operador" onclick="calcAgregar('+')">+</button>
+                    
+                    <button class="calc-btn" onclick="calcAgregar('4')">4</button>
+                    <button class="calc-btn" onclick="calcAgregar('5')">5</button>
+                    <button class="calc-btn" onclick="calcAgregar('6')">6</button>
+                    <button class="calc-btn" onclick="calcCalcular()" style="grid-row: span 2; height: 100%;">=</button>
+                    
+                    <button class="calc-btn" onclick="calcAgregar('1')">1</button>
+                    <button class="calc-btn" onclick="calcAgregar('2')">2</button>
+                    <button class="calc-btn" onclick="calcAgregar('3')">3</button>
+                    
+                    <button class="calc-btn" onclick="calcAgregar('0')" style="grid-column: span 2;">0</button>
+                    <button class="calc-btn" onclick="calcAgregar('.')">.</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Login -->
+    <div class="modal-overlay" id="modalLogin">
+        <div class="modal-login">
+            <button class="btn-cerrar" onclick="cerrarLogin()">&times;</button>
+            <h2>Iniciar Sesión</h2>
+            <p>Ingresa tus credenciales para acceder al menú privado</p>
+            <input type="text" id="usuario" placeholder="Usuario">
+            <input type="password" id="contrasena" placeholder="Contraseña">
+            <button class="btn-login" onclick="iniciarSesion()">Entrar</button>
+        </div>
+    </div>
+
+    <script>
+        const temas = ['verde', 'azul', 'rojo', 'morado'];
+        let temaActual = 0;
+
+        // Muestra la sección elegida y oculta las demás
+        function mostrarSeccion(idSeccion) {
+            const secciones = document.querySelectorAll('.seccion');
+            secciones.forEach(sec => sec.classList.remove('activa'));
+
+            const seccionDestino = document.getElementById('sec-' + idSeccion);
+            if (seccionDestino) {
+                seccionDestino.classList.add('activa');
+            }
+        }
+
+        // Si se presiona Cambiar Color y el horario no está visible, lo abre automáticamente
+        function cambiarColor() {
+            const horarioSec = document.getElementById('sec-horario');
+            if (!horarioSec.classList.contains('activa')) {
+                mostrarSeccion('horario');
+            }
+
+            const tabla = document.getElementById('tabla');
+            tabla.classList.remove(...temas.map(t => 'tema-' + t));
+            temaActual = (temaActual + 1) % temas.length;
+            tabla.classList.add('tema-' + temas[temaActual]);
+        }
+
+        // Control del Modal Login
+        function abrirLogin() {
+            document.getElementById('modalLogin').classList.add('activo');
+        }
+
+        function cerrarLogin() {
+            document.getElementById('modalLogin').classList.remove('activo');
+        }
+
+        function iniciarSesion() {
+            const usuario = document.getElementById('usuario').value;
+            const contrasena = document.getElementById('contrasena').value;
+
+            if (usuario === '' || contrasena === '') {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            alert('Bienvenido ' + usuario);
+            cerrarLogin();
+            
+            document.getElementById('usuario').value = '';
+            document.getElementById('contrasena').value = '';
+
+            // Ocultar menú público y mostrar menú privado, abriendo de una vez el diario o por defecto info/diario
+            document.getElementById('nav-publico').style.display = 'none';
+            document.getElementById('nav-privado').style.display = 'flex';
+            
+            mostrarSeccion('diario');
+        }
+
+        // Funciones del Menú Privado
+        function irAlJuego() {
+            window.location.href = "juego.html";
+        }
+
+        function volverAlMenuInicial() {
+            document.getElementById('nav-privado').style.display = 'none';
+            document.getElementById('nav-publico').style.display = 'flex';
+            mostrarSeccion('info');
+        }
+
+        // Funciones del Diario
+        function agregarEntradaDiario() {
+            const titulo = document.getElementById('diario-titulo').value;
+            const subtitulo = document.getElementById('diario-subtitulo').value;
+            const texto = document.getElementById('diario-texto').value;
+
+            if (!titulo || !subtitulo || !texto) {
+                alert('Por favor completa todos los campos del diario.');
+                return;
+            }
+
+            const contenedor = document.getElementById('contenedor-diario');
+            const nuevaEntrada = document.createElement('div');
+            nuevaEntrada.classList.add('entrada-diario');
+            nuevaEntrada.innerHTML = `
+                <h3>${titulo}</h3>
+                <h4>${subtitulo}</h4>
+                <p>${texto}</p>
+            `;
+
+            contenedor.prepend(nuevaEntrada);
+
+            // Limpiar inputs
+            document.getElementById('diario-titulo').value = '';
+            document.getElementById('diario-subtitulo').value = '';
+            document.getElementById('diario-texto').value = '';
+        }
+
+        // Funciones de la Calculadora
+        let calcExpresion = '';
+
+        function calcAgregar(valor) {
+            const pantalla = document.getElementById('calc-pantalla');
+            if (calcExpresion === '0' && valor !== '.') {
+                calcExpresion = '';
+            }
+            calcExpresion += valor;
+            pantalla.textContent = calcExpresion;
+        }
+
+        function calcLimpiar() {
+            calcExpresion = '';
+            document.getElementById('calc-pantalla').textContent = '0';
+        }
+
+        function calcCalcular() {
+            const pantalla = document.getElementById('calc-pantalla');
+            try {
+                // Evaluamos de forma segura la expresión matemática simple
+                let resultado = eval(calcExpresion);
+                pantalla.textContent = resultado;
+                calcExpresion = resultado.toString();
+            } catch (error) {
+                pantalla.textContent = 'Error';
+                calcExpresion = '';
+            }
+        }
+    </script>
+</body>
+</html>
